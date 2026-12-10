@@ -125,11 +125,13 @@ function IntroScreen({
   questionCount,
   t,
   S,
+  isRTL,
 }: {
   onStart: () => void
   questionCount: number
   t: (key: string, params?: Record<string, string | number>) => string
   S: ReturnType<typeof createIntroStyles>
+  isRTL: boolean
 }) {
   const glowAnim = useRef(new Animated.Value(0.4)).current
 
@@ -192,7 +194,7 @@ function IntroScreen({
       <TouchableOpacity onPress={onStart} activeOpacity={0.9} style={S.startBtnWrap}>
         <LinearGradient colors={[COLORS.primary, COLORS.secondary]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }} style={S.startBtn}>
           <Text style={S.startBtnText}>{t('selfAssessment.startBtn')}</Text>
-          <Ionicons name="chevron-forward" size={20} color="#fff" />
+          <Ionicons name={isRTL ? 'chevron-back' : 'chevron-forward'} size={20} color="#fff" />
         </LinearGradient>
       </TouchableOpacity>
     </ScrollView>
@@ -611,7 +613,11 @@ export default function SelfAssessmentScreen() {
       {/* Header */}
       <View style={SC.header}>
         <TouchableOpacity style={SC.backBtn} onPress={() => (phase === 'quiz' ? goPrev() : router.back())}>
-          <Ionicons name="arrow-back" size={22} color={COLORS.textSecondary} />
+          <Ionicons
+            name={phase === 'quiz' && isRTL ? 'arrow-forward' : 'arrow-back'}
+            size={22}
+            color={COLORS.textSecondary}
+          />
         </TouchableOpacity>
         <Text style={SC.headerTitle}>
           {phase === 'intro' ? t('selfAssessment.headerTitleIntro') : phase === 'quiz' ? t('selfAssessment.headerTitleQuiz') : t('selfAssessment.headerTitleResult')}
@@ -621,7 +627,7 @@ export default function SelfAssessmentScreen() {
 
       {/* Content */}
       {phase === 'intro' && (
-        <IntroScreen questionCount={questions.length} onStart={() => setPhase('quiz')} t={t} S={introStyles} />
+        <IntroScreen questionCount={questions.length} onStart={() => setPhase('quiz')} t={t} S={introStyles} isRTL={isRTL} />
       )}
 
       {phase === 'quiz' && (
@@ -642,7 +648,7 @@ export default function SelfAssessmentScreen() {
                 : t('selfAssessment.selectHint')}
             </Text>
             <TouchableOpacity style={SC.prevBtn} onPress={goPrev} activeOpacity={0.75}>
-              <Ionicons name="chevron-back" size={16} color={COLORS.textSecondary} />
+              <Ionicons name={isRTL ? 'chevron-forward' : 'chevron-back'} size={16} color={COLORS.textSecondary} />
               <Text style={SC.prevBtnText}>{t('selfAssessment.previous')}</Text>
             </TouchableOpacity>
           </View>

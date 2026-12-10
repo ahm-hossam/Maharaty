@@ -962,15 +962,14 @@ export default function CvBuilderScreen() {
       </KeyboardAvoidingView>
 
       {/* ── Footer nav ── */}
-      {/* Prev/next controls are physically fixed regardless of language, like a
-          media player — icons already point the universally correct direction. */}
+      {/* Advance points toward reading direction: left in RTL, right in LTR. */}
       <View style={[S.footer, { paddingBottom: insets.bottom + 14 }]}>
         <TouchableOpacity
           style={[S.navBtn, currentStep === 0 && { opacity: 0.25 }]}
           onPress={goPrev}
           disabled={currentStep === 0}
         >
-          <Ionicons name="arrow-back" size={18} color={COLORS.primary} />
+          <Ionicons name={isRTL ? 'arrow-forward' : 'arrow-back'} size={18} color={COLORS.primary} />
           <Text style={S.navBtnText}>{t('cvBuilder.previous')}</Text>
         </TouchableOpacity>
 
@@ -986,7 +985,7 @@ export default function CvBuilderScreen() {
               activeOpacity={1}
             >
               <Text style={S.navBtnPrimaryText}>{t('cvBuilder.next')}</Text>
-              <Ionicons name="arrow-forward" size={18} color="#fff" />
+              <Ionicons name={isRTL ? 'arrow-back' : 'arrow-forward'} size={18} color="#fff" />
             </TouchableOpacity>
           </Animated.View>
         ) : (

@@ -21,7 +21,7 @@ export const strings = {
       language: 'اللغة',
     },
     tabs: {
-      search: 'بحث',
+      resources: 'موارد',
       community: 'المجتمع',
       jobs: 'وظائف',
       home: 'الرئيسية',
@@ -408,7 +408,7 @@ export const strings = {
       language: 'Language',
     },
     tabs: {
-      search: 'Search',
+      resources: 'Resources',
       community: 'Community',
       jobs: 'Jobs',
       home: 'Home',

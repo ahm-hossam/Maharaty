@@ -315,13 +315,14 @@ const TR = StyleSheet.create({
 // Sheet chrome (headings) translates and mirrors; the AI evaluation
 // content itself (green/red/amber) is mock-generated and stays Arabic.
 
-function FeedbackSheet({ visible, onClose, evaluation, question, t, S }: {
+function FeedbackSheet({ visible, onClose, evaluation, question, t, S, isRTL }: {
   visible: boolean
   onClose: () => void
   evaluation: EvaluatorOutput | null
   question: Question | null
   t: (key: string) => string
   S: ReturnType<typeof createFeedbackStyles>
+  isRTL: boolean
 }) {
   const slideAnim = useRef(new Animated.Value(600)).current
 
@@ -412,7 +413,7 @@ function FeedbackSheet({ visible, onClose, evaluation, question, t, S }: {
               style={S.nextGrad}
             >
               <Text style={S.nextText}>{t('interviewSimulator.nextQuestion')}</Text>
-              <Ionicons name="chevron-forward" size={18} color="#fff" />
+              <Ionicons name={isRTL ? 'chevron-back' : 'chevron-forward'} size={18} color="#fff" />
             </LinearGradient>
           </TouchableOpacity>
         </View>
@@ -845,6 +846,7 @@ export default function InterviewSimulatorScreen() {
         question={question}
         t={t}
         S={feedbackStyles}
+        isRTL={isRTL}
       />
 
       <HintDrawer

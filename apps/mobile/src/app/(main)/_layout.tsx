@@ -18,7 +18,7 @@ function TabIcon({ name, focused, label, S }: { name: any; focused: boolean; lab
       </View>
       <Text
         style={focused ? S.labelActive : S.labelInactive}
-        numberOfLines={1}
+        numberOfLines={2}
       >
         {label}
       </Text>
@@ -31,7 +31,7 @@ export const unstable_settings = {
 }
 
 const TAB_DEFS = [
-  { name: 'search', iconOn: 'search', iconOff: 'search-outline', labelKey: 'search' },
+  { name: 'search', iconOn: 'book', iconOff: 'book-outline', labelKey: 'resources' },
   { name: 'community', iconOn: 'people', iconOff: 'people-outline', labelKey: 'community' },
   { name: 'jobs', iconOn: 'briefcase', iconOff: 'briefcase-outline', labelKey: 'jobs' },
   { name: 'home', iconOn: 'home', iconOff: 'home-outline', labelKey: 'home' },
@@ -53,6 +53,7 @@ function MainTabs() {
         headerShown: false,
         tabBarShowLabel: false,
         tabBarStyle: S.tabBar,
+        tabBarItemStyle: S.tabBarItem,
       }}
     >
       {tabs.map((tab) => (
@@ -108,10 +109,16 @@ const createStyles = () => StyleSheet.create({
     paddingTop: 8,
   },
 
+  tabBarItem: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+
   item: {
+    width: '100%',
     alignItems: 'center',
     gap: 4,
-    minWidth: 64,
   },
 
   iconPill: {
@@ -124,7 +131,7 @@ const createStyles = () => StyleSheet.create({
   iconPillActive: {},
 
   labelActive: {
-    fontSize: 11,
+    fontSize: 10,
     color: COLORS.primary,
     fontFamily: FONT.bold,
     fontWeight: '700',
@@ -132,7 +139,7 @@ const createStyles = () => StyleSheet.create({
     includeFontPadding: false,
   },
   labelInactive: {
-    fontSize: 11,
+    fontSize: 10,
     color: 'rgba(15,18,33,0.32)',
     fontFamily: FONT.medium,
     fontWeight: '500',

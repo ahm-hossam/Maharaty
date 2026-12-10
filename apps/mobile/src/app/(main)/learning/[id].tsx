@@ -555,8 +555,7 @@ export default function LearningScreen() {
       </ScrollView>
 
       {/* ── Bottom Action Bar ─────────────────────────────────────── */}
-      {/* Media-style prev/next controls — physically fixed (previous always
-          left, next always right) regardless of language, like a video player. */}
+      {/* Advance points toward reading direction: left in RTL, right in LTR. */}
       {activeLecture && (
         <View style={S.actionBar}>
           <TouchableOpacity
@@ -565,7 +564,7 @@ export default function LearningScreen() {
             disabled={!hasPrev}
             activeOpacity={0.8}
           >
-            <Ionicons name="chevron-back" size={16} color={hasPrev ? COLORS.primary : COLORS.textMuted} />
+            <Ionicons name={isRTL ? 'chevron-forward' : 'chevron-back'} size={16} color={hasPrev ? COLORS.primary : COLORS.textMuted} />
             <Text style={[S.actionBtnTxt, { color: hasPrev ? COLORS.primary : COLORS.textMuted }]}>
               {t('learningDetail.previous')}
             </Text>
@@ -593,7 +592,7 @@ export default function LearningScreen() {
             activeOpacity={0.8}
           >
             <Text style={[S.actionBtnTxt, !hasNext && { color: COLORS.textMuted }]}>{t('learningDetail.next')}</Text>
-            <Ionicons name="chevron-forward" size={16} color={hasNext ? '#fff' : COLORS.textMuted} />
+            <Ionicons name={isRTL ? 'chevron-back' : 'chevron-forward'} size={16} color={hasNext ? '#fff' : COLORS.textMuted} />
           </TouchableOpacity>
         </View>
       )}
