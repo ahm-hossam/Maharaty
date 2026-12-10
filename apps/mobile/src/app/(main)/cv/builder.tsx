@@ -899,7 +899,7 @@ export default function CvBuilderScreen() {
       ...certifications.map((c) => `• ${c.name} — ${c.issuer} (${c.date})`),
     ].filter(Boolean) as string[]
 
-    await Share.share({ message: lines.join('\n'), title: t('cvBuilder.shareTitle', { name: personal.fullName || 'Maharaty' }) })
+    await Share.share({ message: lines.join('\n'), title: t('cvBuilder.shareTitle', { name: personal.fullName || 'Maharati' }) })
   }
   const [previewVisible, setPreviewVisible] = useState(false)
   const [formatSelected, setFormatSelected] = useState(false)

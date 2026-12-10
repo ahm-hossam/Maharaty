@@ -392,7 +392,7 @@ export const strings = {
   },
   en: {
     common: {
-      appName: 'Maharaty',
+      appName: 'Maharati',
       appTagline: 'Skills Development Platform',
       or: 'or',
       next: 'Next',
@@ -426,7 +426,7 @@ export const strings = {
     register: {
       title: 'Create Account',
       heroTitle: 'Create Account',
-      heroSubtitle: 'Join the Maharaty community',
+      heroSubtitle: 'Join the Maharati community',
       formTitle: 'New Account',
       formSubtitle: 'Create your account and start your career journey',
       fullName: 'Full Name',
@@ -465,7 +465,7 @@ export const strings = {
       jobPortals: 'Job Portals',
       interviewSimulator: 'Interview Simulator',
       learningHub: 'Learning Hub',
-      community: 'Maharaty Community',
+      community: 'Maharati Community',
       rateUs: 'Rate Us',
       logout: 'Log Out',
       login: 'Log In',
@@ -474,7 +474,7 @@ export const strings = {
       defaultGreetingName: 'there',
       greeting: 'Hi, {name}!',
       subtitle: 'Keep going on your skills journey',
-      guestGreeting: 'Welcome to Maharaty 👋',
+      guestGreeting: 'Welcome to Maharati 👋',
       guestSubtitle: 'Explore the platform, and log in whenever you\'re ready',
       guestLogin: 'Log In',
       guestCreateAccount: 'Create a Free Account',
@@ -526,7 +526,7 @@ export const strings = {
       browseJobs: 'Browse Jobs',
     },
     community: {
-      title: 'Maharaty Community',
+      title: 'Maharati Community',
       subtitle: 'Connect, share, learn',
       whatsHappening: "What's happening in the community?",
       joinCommunity: 'Join the Community',
@@ -535,7 +535,7 @@ export const strings = {
       createFreeAccount: 'Create a Free Account',
       noPostsYet: 'No posts yet',
       beFirstToPost: 'Be the first to post!',
-      adminBadge: 'Maharaty Team',
+      adminBadge: 'Maharati Team',
       editPost: 'Edit Post',
       newPost: 'New Post',
       comments: 'Comments',

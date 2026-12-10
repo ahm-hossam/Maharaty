@@ -12,7 +12,7 @@ const cairo = Cairo({
 
 export const metadata: Metadata = {
   title: 'مهاراتي — لوحة التحكم',
-  description: 'Maharaty Admin Dashboard',
+  description: 'Maharati Admin Dashboard',
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
