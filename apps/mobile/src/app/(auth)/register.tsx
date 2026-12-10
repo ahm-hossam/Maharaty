@@ -351,7 +351,8 @@ export default function RegisterScreen() {
           )}
         </View>
 
-        <TouchableOpacity onPress={() => router.replace('/(main)/home')} style={styles.guestBtn} activeOpacity={0.7}>
+        <TouchableOpacity onPress={() => router.replace('/(main)/home')} style={styles.guestBtn} activeOpacity={0.8}>
+          <Ionicons name="eye-outline" size={18} color={COLORS.primary} />
           <Text style={styles.guestBtnText}>{t('register.continueAsGuest')}</Text>
         </TouchableOpacity>
       </ScrollView>
@@ -413,8 +414,12 @@ const createStyles = (isRTL: boolean) => {
     loginText: { fontSize: FS.md, fontFamily: FONT.regular, color: COLORS.textMuted },
     loginLink: { fontSize: FS.md, fontFamily: FONT.bold, color: COLORS.primary },
 
-    guestBtn: { alignSelf: 'center', marginTop: 20, padding: 8 },
-    guestBtnText: { fontSize: FS.md, fontFamily: FONT.semibold, color: COLORS.textMuted, textDecorationLine: 'underline' },
+    guestBtn: {
+      flexDirection: 'row', alignSelf: 'stretch', justifyContent: 'center', alignItems: 'center', gap: 8,
+      marginTop: 20, height: 52, borderRadius: RADIUS.xl,
+      borderWidth: 1.5, borderColor: COLORS.primary, backgroundColor: COLORS.surfaceHighlight,
+    },
+    guestBtnText: { fontSize: FS.md, fontFamily: FONT.bold, color: COLORS.primary },
   })
 }
 
