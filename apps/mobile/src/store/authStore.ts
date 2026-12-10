@@ -7,6 +7,8 @@ interface AuthUser {
   name: string
   email: string
   role: string
+  phone?: string | null
+  governorate?: string | null
 }
 
 interface AuthStore {

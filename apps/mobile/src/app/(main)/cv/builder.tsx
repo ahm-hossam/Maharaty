@@ -21,6 +21,7 @@ import { useRouter, useNavigation } from 'expo-router'
 import { useState, useRef, useCallback, useEffect, useLayoutEffect, useMemo } from 'react'
 import { COLORS, RADIUS, SHADOW, FONT, FS } from '@/constants/theme'
 import { useCvStore } from '@/store/cvStore'
+import { useAuthStore } from '@/store/authStore'
 import { getCvSuggestions, CvSuggestion } from '@/services/mockAi'
 import type { ExperienceItem, EducationItem, SkillItem } from '@/store/cvStore'
 import { useActivity } from '../../../hooks/useActivity'
@@ -863,7 +864,8 @@ export default function CvBuilderScreen() {
   const insets = useSafeAreaInsets()
   const router = useRouter()
   const navigation = useNavigation()
-  const { currentStep, setStep, draft } = useCvStore()
+  const { currentStep, setStep, draft, updatePersonal } = useCvStore()
+  const { user } = useAuthStore()
   const { trackActivity } = useActivity()
   const { t, isRTL } = useLanguage()
   const S = useMemo(() => createStyles(isRTL), [isRTL])
@@ -908,6 +910,18 @@ export default function CvBuilderScreen() {
   useEffect(() => {
     trackActivity('BUILD_CV')
   }, [])
+
+  // Prefill personal info from the registered profile on first visit, without
+  // overwriting anything the user has already typed or edited.
+  useEffect(() => {
+    if (!user) return
+    const fields: Partial<typeof draft.personal> = {}
+    if (!draft.personal.fullName && user.name) fields.fullName = user.name
+    if (!draft.personal.email && user.email) fields.email = user.email
+    if (!draft.personal.phone && user.phone) fields.phone = user.phone
+    if (!draft.personal.city && user.governorate) fields.city = user.governorate
+    if (Object.keys(fields).length > 0) updatePersonal(fields)
+  }, [user])
 
   // Must be declared before any conditional return (Rules of Hooks)
   const scaleNext = useRef(new Animated.Value(1)).current
